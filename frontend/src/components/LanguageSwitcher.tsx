@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { setStorageItem } from '../lib/storage';
 
 type Variant = 'dark' | 'light';
 
@@ -23,7 +24,7 @@ export function LanguageSwitcher({
 
   function changeLanguage(lang: 'fr' | 'ar') {
     i18n.changeLanguage(lang);
-    window.localStorage.setItem('atlasoft-lang', lang);
+    setStorageItem('atlasoft-lang', lang);
   }
 
   const optionClass = (lang: 'fr' | 'ar') =>

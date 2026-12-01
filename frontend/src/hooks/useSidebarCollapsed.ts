@@ -1,22 +1,13 @@
 import { useEffect, useState } from 'react';
+import { getStorageItem, setStorageItem } from '../lib/storage';
 
 const STORAGE_KEY = 'atlasoft-sidebar-collapsed';
 
 export function useSidebarCollapsed() {
-  const [collapsed, setCollapsed] = useState(() => {
-    try {
-      return localStorage.getItem(STORAGE_KEY) !== '0';
-    } catch {
-      return true;
-    }
-  });
+  const [collapsed, setCollapsed] = useState(() => getStorageItem(STORAGE_KEY) !== '0');
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, collapsed ? '1' : '0');
-    } catch {
-      // Ignore storage errors (private browsing, disabled storage, etc.) — collapse still works for the session.
-    }
+    setStorageItem(STORAGE_KEY, collapsed ? '1' : '0');
   }, [collapsed]);
 
   return [collapsed, setCollapsed] as const;

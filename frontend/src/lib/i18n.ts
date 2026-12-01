@@ -3,7 +3,9 @@ import { initReactI18next } from 'react-i18next';
 import { fr } from '../locales/fr';
 import { ar } from '../locales/ar';
 
-const storedLang = typeof window !== 'undefined' ? window.localStorage.getItem('atlasoft-lang') : null;
+import { getStorageItem } from './storage';
+
+const storedLang = getStorageItem('atlasoft-lang');
 
 i18n.use(initReactI18next).init({
   resources: {
